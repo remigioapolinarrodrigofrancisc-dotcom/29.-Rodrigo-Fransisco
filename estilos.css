@@ -1,0 +1,299 @@
+/* --- Importación de Tipografía Tecnológica --- */
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700&display=swap');
+
+/* --- Variables de Color y Reset --- */
+:root {
+    --bg-dark: #121212; /* Fondo casi negro */
+    --bg-card: #1e1e1e; /* Fondo de tarjetas/secciones oscuras */
+    --text-main: #e0e0e0;
+    --text-muted: #aaaaaa;
+    --primary: #00bcd4; /* Azul Cyan eléctrico */
+    --primary-hover: #4dd0e1;
+    --white: #ffffff;
+    --shadow: 0 4px 20px rgba(0,0,0,0.5);
+    --font-main: 'Exo 2', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-shadow: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* Desplazamiento suave nativo */
+    font-family: var(--font-main);
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.8;
+}
+
+hr { display: none; } /* Eliminamos los hr visualmente, usamos padding */
+
+/* --- Header y Navegación --- */
+header {
+    background-color: rgba(18, 18, 18, 0.95);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid var(--primary);
+    box-shadow: var(--shadow);
+}
+
+.header-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--white);
+}
+
+.logo img {
+    height: 40px;
+    margin-right: 10px;
+}
+
+.tech-color {
+    color: var(--primary);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+nav ul li a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 400;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: var(--primary);
+}
+
+/* --- Títulos Generales --- */
+h2 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 20px;
+    position: relative;
+    display: inline-block;
+}
+
+/* Línea decorativa bajo los títulos */
+h2::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 60px;
+    height: 3px;
+    background-color: var(--primary);
+}
+
+/* --- Secciones y Layout --- */
+section {
+    padding: 80px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.dark-bg {
+    background-color: var(--bg-card);
+    max-width: 100%; /* Ocupa todo el ancho */
+    width: 100%;
+    margin: 0;
+    border-top: 1px solid #333;
+    border-bottom: 1px solid #333;
+}
+
+/* Layout de dos columnas (texto/imagen) */
+.content-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.content-wrapper.reverse {
+    flex-direction: row-reverse;
+}
+
+.text-content, .image-content {
+    flex: 1;
+}
+
+p {
+    margin-bottom: 20px;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    font-weight: 300;
+}
+
+/* --- Imágenes --- */
+.main-image {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin-top: 40px;
+    border: 1px solid #333;
+}
+
+.side-image {
+    width: 100%;
+    height: 350px;
+    object-fit: cover; /* Ajusta la imagen sin deformarla */
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 2px solid var(--bg-card);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.dark-bg .side-image {
+    border: 2px solid #333;
+}
+
+.side-image:hover {
+    transform: scale(1.03);
+    border-color: var(--primary);
+}
+
+/* --- Lista de Características --- */
+.feature-list {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.feature-list li {
+    background: rgba(0, 188, 212, 0.1);
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    border-left: 3px solid var(--primary);
+    color: var(--text-main);
+}
+
+.feature-list li strong {
+    color: var(--primary);
+}
+
+/* --- Sección Inicio (Hero) --- */
+.hero-section {
+    text-align: center;
+    padding-top: 120px;
+}
+
+.hero-section h2 {
+    font-size: 3.5rem;
+}
+
+.hero-section h2::after {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* --- Galería --- */
+.gallery-wrapper {
+    text-align: center;
+}
+
+.section-subtitle {
+    margin-bottom: 50px;
+}
+
+.grid-galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.grid-galeria figure {
+    background-color: var(--bg-card);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid #333;
+    transition: border-color 0.3s ease;
+}
+
+.grid-galeria figure:hover {
+    border-color: var(--primary);
+}
+
+.grid-galeria img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.grid-galeria figcaption {
+    padding: 15px;
+    font-size: 1rem;
+    color: var(--white);
+    font-weight: 600;
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: #0a0a0a;
+    color: var(--text-muted);
+    border-top: 2px solid var(--primary);
+    margin-top: 0;
+}
+
+footer p {
+    font-size: 0.9rem;
+    margin: 5px 0;
+}
+
+/* --- Responsive (Ajustes para móviles) --- */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+    }
+    
+    nav ul {
+        margin-top: 15px;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .content-wrapper, .content-wrapper.reverse {
+        flex-direction: column;
+        gap: 30px;
+    }
+    
+    .hero-section h2 {
+        font-size: 2.5rem;
+    }
+    
+    .side-image {
+        height: 250px;
+    }
+}
